@@ -1,5 +1,7 @@
 # AgroXAI v5 — Interactive Explainable Crop Recommendation Platform
 
+**Live site:** https://mirthegreat.github.io/agroxai/ · **Repository:** https://github.com/MirTheGreat/agroxai
+
 Interactive, **offline-capable**, **bilingual (FA / EN)** web platform that rebuilds the research paper
 **"AgroXAI: Explainable AI-Driven Crop Recommendation System for Agriculture 4.0"**
 (Ö. Turgut, İ. Kök, S. Özdemir — IEEE BigData 2024 · [arXiv:2412.16196](https://arxiv.org/abs/2412.16196)).
