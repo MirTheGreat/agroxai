@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroXAI — Iran Cities</title>
+  <meta name="description" content="Climate samples of Iranian cities and the paper’s evaluation results — AgroXAI">
+  <meta name="theme-color" content="#064e3b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23064e3b'/%3E%3Cpath d='M12 20V10M12 12c0-4 2.5-7 7-8 0 5-2.5 8-7 8ZM12 15c0-3-2-5.5-6-6.5C6 12 8 15 12 15Z' fill='none' stroke='%2310b981' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/i18n.js"></script>
+</head>
+<body data-page="cities" data-title="cities.title">
+  <div class="app-loading" id="appLoading" role="status" aria-live="polite">
+    <div class="app-loading-box glass"><span class="spinner" aria-hidden="true"></span><span data-i18n="common.loading">در حال بارگذاری…</span></div>
+  </div>
+  <div class="bg-decor" aria-hidden="true">
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-hero container">
+      <span class="section-kicker" data-i18n="cities.kicker"></span>
+      <h1 data-i18n="cities.h2"></h1>
+      <p class="page-sub" data-i18n="cities.sub"></p>
+    </section>
+
+    <section class="section container">
+      <header class="section-head">
+        <h2 data-i18n="cities.cardsTitle"></h2>
+        <p class="section-sub" data-i18n="cities.cardsSub"></p>
+      </header>
+      <div class="city-grid" id="cityCards"></div>
+    </section>
+
+    <section class="section container">
+      <div class="glass panel city-analysis-panel" id="cityAnalysis">
+        <div class="summary-empty">
+          <div class="empty-art small">🗺️</div>
+          <p data-i18n="cities.placeholder"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="cities-paper-grid">
+        <div class="glass panel">
+          <div class="panel-head">
+            <h3 data-i18n="cities.paperTitle"></h3>
+            <span class="pill pill-mint pill-sm">Table III</span>
+          </div>
+          <p class="muted small" data-i18n="cities.paperSub"></p>
+          <div class="chart-wrap"><canvas id="cityPaperChart" role="img" aria-label="Paper model accuracy chart"></canvas></div>
+          <div id="paperResultsBody" class="paper-table-wrap"></div>
+          <p class="muted small paper-note" data-i18n="cities.paperNote"></p>
+          <a class="btn btn-primary btn-sm" href="research.html" data-i18n="cities.paperLink"></a>
+        </div>
+        <div class="glass panel">
+          <div class="panel-head">
+            <h3 data-i18n="cities.liveTitle"></h3>
+          </div>
+          <p class="muted small" data-i18n="cities.liveSub"></p>
+          <div id="liveAccList" class="live-acc-list"></div>
+          <a class="btn btn-glass btn-sm" href="research.html#benchmarks" data-i18n="cities.paperLink"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="vendor/hljs.min.js"></script>
+  <script src="vendor/python-hljs.min.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/parsers.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/notebook.js"></script>
+  <script src="js/zip.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/notebook-view.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

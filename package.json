@@ -1,0 +1,16 @@
+{
+  "name": "agroxai",
+  "version": "5.0.0",
+  "private": true,
+  "description": "AgroXAI — Explainable AI-Driven Crop Recommendation System for Agriculture 4.0 (interactive, offline, RTL Persian)",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "build:models": ".venv/Scripts/python.exe python/train_and_export.py",
+    "build:notebook": "node scripts/build_notebook.js",
+    "build:fulltext": "node scripts/build_fulltext.js",
+    "build:bundle": "node scripts/build_bundle_data.js",
+    "build:all": "node scripts/build_notebook.js && node scripts/build_fulltext.js && node scripts/build_bundle_data.js",
+    "verify": ".venv/Scripts/python.exe scripts/verify.py",
+    "verify:target": ".venv/Scripts/python.exe scripts/verify_target.py"
+  }
+}

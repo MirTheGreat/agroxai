@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroXAI — Python Code</title>
+  <meta name="description" content="Python code of the AgroXAI algorithms in an IDE-style notebook view">
+  <meta name="theme-color" content="#064e3b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23064e3b'/%3E%3Cpath d='M12 20V10M12 12c0-4 2.5-7 7-8 0 5-2.5 8-7 8ZM12 15c0-3-2-5.5-6-6.5C6 12 8 15 12 15Z' fill='none' stroke='%2310b981' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/i18n.js"></script>
+</head>
+<body data-page="code" data-title="code.title">
+  <div class="app-loading" id="appLoading" role="status" aria-live="polite">
+    <div class="app-loading-box glass"><span class="spinner" aria-hidden="true"></span><span data-i18n="common.loading">در حال بارگذاری…</span></div>
+  </div>
+  <div class="bg-decor" aria-hidden="true">
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-hero container">
+      <span class="section-kicker" data-i18n="code.kicker"></span>
+      <h1 data-i18n="code.h2"></h1>
+      <p class="page-sub" data-i18n="code.sub"></p>
+    </section>
+
+    <section class="section container page-section-tight">
+      <div class="glass panel code-toolbar">
+        <div class="panel-head">
+          <label class="field-label" data-i18n="code.nbPillLabel"></label>
+          <span class="pill pill-mint pill-sm" id="codeInputStatus"></span>
+        </div>
+        <div class="model-pills" id="codeModelPills"></div>
+      </div>
+
+      <div class="notebook" id="notebookCells"></div>
+
+      <div class="nb-foot-row">
+        <button class="btn btn-primary" type="button" data-action="download-zip">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          <span data-i18n="code.zipBtn"></span>
+        </button>
+        <a class="btn btn-glass" href="data/AgroXAI_Notebook.ipynb" download data-i18n="code.nbBtn"></a>
+        <a class="btn btn-glass" href="engine.html" data-i18n="code.goEngine"></a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="vendor/hljs.min.js"></script>
+  <script src="vendor/python-hljs.min.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/parsers.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/notebook.js"></script>
+  <script src="js/zip.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/notebook-view.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

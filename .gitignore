@@ -1,0 +1,12 @@
+# Local Python environment used only for training
+.venv/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Local logs / scratch
+*.log
+*.tmp
+debug-*.html
+_encheck.html

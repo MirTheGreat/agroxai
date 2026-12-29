@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroXAI — Research & Paper Results</title>
+  <meta name="description" content="Data and results of the AgroXAI paper (IEEE BigData 2024, arXiv:2412.16196)">
+  <meta name="theme-color" content="#064e3b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23064e3b'/%3E%3Cpath d='M12 20V10M12 12c0-4 2.5-7 7-8 0 5-2.5 8-7 8ZM12 15c0-3-2-5.5-6-6.5C6 12 8 15 12 15Z' fill='none' stroke='%2310b981' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/i18n.js"></script>
+</head>
+<body data-page="research" data-title="research.title">
+  <div class="app-loading" id="appLoading" role="status" aria-live="polite">
+    <div class="app-loading-box glass"><span class="spinner" aria-hidden="true"></span><span data-i18n="common.loading">در حال بارگذاری…</span></div>
+  </div>
+  <div class="bg-decor" aria-hidden="true">
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-hero container">
+      <span class="section-kicker" data-i18n="research.kicker"></span>
+      <h1 data-i18n="research.h2"></h1>
+      <p class="page-sub" data-i18n="research.sub"></p>
+    </section>
+
+    <section class="section container">
+      <div class="overview-grid">
+        <article class="glass card overview-main">
+          <div class="card-head"><span class="icon-badge">🌱</span><h3 data-i18n="research.whyTitle"></h3></div>
+          <p data-i18n-html="research.whyP1"></p>
+          <p data-i18n-html="research.whyP2"></p>
+          <ul class="feature-list">
+            <li><span class="tick">✓</span><span data-i18n-html="research.whyLi.0"></span></li>
+            <li><span class="tick">✓</span><span data-i18n-html="research.whyLi.1"></span></li>
+            <li><span class="tick">✓</span><span data-i18n-html="research.whyLi.2"></span></li>
+          </ul>
+        </article>
+
+        <article class="glass card overview-dataset">
+          <div class="card-head">
+            <span class="icon-badge">📊</span>
+            <h3 data-i18n="research.datasetTitle"></h3>
+            <span class="pill pill-mint pill-sm" data-i18n="research.datasetBadge"></span>
+          </div>
+          <div class="dataset-features" id="datasetFeatures"></div>
+          <div class="crops-block">
+            <h4><span data-i18n="research.cropsTitle"></span> <span class="muted" data-i18n="research.cropsHint"></span></h4>
+            <div class="crop-chips" id="cropChips"></div>
+          </div>
+        </article>
+
+        <article class="glass card overview-paper">
+          <div class="card-head"><span class="icon-badge">📄</span><h3 data-i18n="research.paperChartTitle"></h3></div>
+          <p class="muted small" data-i18n="research.paperChartNote"></p>
+          <div class="chart-wrap"><canvas id="paperChart" role="img" aria-label="Paper model accuracy chart"></canvas></div>
+          <p class="paper-note" data-i18n-html="research.paperText"></p>
+          <div class="xai-method-chips" id="xaiMethods"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="benchmarks" class="section container">
+      <header class="section-head">
+        <span class="section-kicker" data-i18n="research.benchKicker"></span>
+        <h2 data-i18n="research.benchH2"></h2>
+        <p class="section-sub" data-i18n="research.benchSub"></p>
+      </header>
+
+      <div class="bench-grid">
+        <div class="glass panel bench-table-wrap">
+          <table class="bench-table">
+            <thead><tr><th data-i18n="research.thModel"></th><th data-i18n="research.thAccuracy"></th><th data-i18n="research.thPrecision"></th><th data-i18n="research.thRecall"></th><th data-i18n="research.thF1"></th></tr></thead>
+            <tbody id="benchBody"></tbody>
+          </table>
+        </div>
+        <div class="glass panel">
+          <div class="panel-head"><h3 data-i18n="research.benchChartTitle"></h3></div>
+          <div class="chart-wrap chart-tall"><canvas id="benchChart" role="img" aria-label="Model metric comparison chart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="glass panel cm-panel">
+        <div class="panel-head">
+          <h3><span data-i18n="research.cmTitlePrefix"></span> <span id="cmModelName">All Models Ensemble</span></h3>
+          <span class="muted small" data-i18n="research.cmSub"></span>
+        </div>
+        <div class="cm-scroll"><div class="cm-grid" id="confusionMatrix"></div></div>
+        <div class="cm-legend"><span class="cm-scale"></span><span class="muted small" data-i18n="research.cmLegend"></span></div>
+      </div>
+
+      <div class="glass panel transparency-panel">
+        <div class="panel-head">
+          <h3 data-i18n="research.transTitle"></h3>
+          <span class="muted small" data-i18n="research.transSub"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="stats-table transparency-table">
+            <thead><tr>
+              <th data-i18n="research.thModel"></th><th data-i18n="research.thPaperParams"></th><th data-i18n="research.thPaperAcc"></th>
+              <th data-i18n="research.thLiveConfig"></th><th data-i18n="research.thLiveAcc"></th>
+            </tr></thead>
+            <tbody id="transparencyBody"></tbody>
+          </table>
+        </div>
+        <p class="muted small transparency-note" id="transparencyNote"></p>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="glass panel crop-stats-panel">
+        <div class="panel-head">
+          <h3 data-i18n="research.statsTitle"></h3>
+          <span class="muted small" data-i18n="research.statsSub"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="stats-table">
+            <thead><tr>
+              <th data-i18n="research.colCrop"></th><th data-i18n="research.colN"></th><th data-i18n="research.colP"></th><th data-i18n="research.colK"></th><th data-i18n="research.colT"></th><th data-i18n="research.colH"></th><th data-i18n="research.colPH"></th><th data-i18n="research.colR"></th>
+            </tr></thead>
+            <tbody id="cropStatsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="vendor/hljs.min.js"></script>
+  <script src="vendor/python-hljs.min.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/parsers.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/notebook.js"></script>
+  <script src="js/zip.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/notebook-view.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

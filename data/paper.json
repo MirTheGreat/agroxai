@@ -1,0 +1,68 @@
+{
+  "title": "AgroXAI: Explainable AI-Driven Crop Recommendation System for Agriculture 4.0",
+  "short_title": "AgroXAI",
+  "authors": [
+    {"name": "Özlem Turgut", "affiliation": "Department of Computer Engineering, Pamukkale University, Denizli, Turkey"},
+    {"name": "İbrahim Kök", "affiliation": "Department of AI and Data Engineering, Ankara University, Ankara, Turkey"},
+    {"name": "Suat Özdemir", "affiliation": "Department of Computer Engineering, Hacettepe University, Ankara, Turkey"}
+  ],
+  "venue": "IEEE International Conference on Big Data (IEEE BigData 2024)",
+  "arxiv": "2412.16196",
+  "arxiv_url": "https://arxiv.org/abs/2412.16196",
+  "year": 2024,
+  "license": "CC BY 4.0",
+  "keywords": ["Explainable Artificial Intelligence (XAI)", "Agriculture 4.0", "Internet of Things", "edge computing", "crop recommendation"],
+  "abstract": "Today, crop diversification in agriculture is a critical issue to meet the increasing demand for food and to improve food safety and quality. This issue is considered to be the most important challenge for the next generation of agriculture due to diminishing natural resources, limited arable land and unpredictable climatic conditions caused by climate change. In this paper, we employ emerging technologies such as the Internet of Things (IoT), machine learning (ML) and explainable artificial intelligence (XAI) to improve operational efficiency and productivity in the agricultural sector. Specifically, we propose an edge computing-based explainable crop recommendation system, AgroXAI, which suggests suitable crops for a region based on weather and soil conditions. In this system, we provide local and global explanations of ML model decisions with methods such as ELI5, LIME, SHAP, which we integrate into ML models. More importantly, we provide regional alternative crop recommendations with the Counterfactual explainability method.",
+  "dataset": {
+    "source": "Kaggle Crop Recommendation Dataset",
+    "n_samples": 2200,
+    "n_features": 7,
+    "n_classes": 22,
+    "samples_per_class": 100,
+    "features": [
+      {"key": "N", "name": "Nitrogen", "fa": "نیتروژن", "unit": "نسبت (ratio)", "desc": "Amount of nitrogen in soil"},
+      {"key": "P", "name": "Phosphorus", "fa": "فسفر", "unit": "نسبت (ratio)", "desc": "Amount of phosphorus in soil"},
+      {"key": "K", "name": "Potassium", "fa": "پتاسیم", "unit": "نسبت (ratio)", "desc": "Amount of potassium in soil"},
+      {"key": "temperature", "name": "Temperature", "fa": "دما", "unit": "°C", "desc": "Average temperature"},
+      {"key": "humidity", "name": "Humidity", "fa": "رطوبت", "unit": "%", "desc": "Relative humidity"},
+      {"key": "ph", "name": "pH", "fa": "اسیدیته خاک", "unit": "pH", "desc": "pH level of the soil"},
+      {"key": "rainfall", "name": "Rainfall", "fa": "بارش", "unit": "mm", "desc": "Amount of rainfall"}
+    ]
+  },
+  "paper_models": [
+    {"name": "KNN", "params": "n_neighbors=11, metric=cityblock", "precision": 97.1071, "recall": 96.6667, "f1": 96.6198, "accuracy": 96.6667},
+    {"name": "RF", "params": "max_depth=9, n_estimators=89, criterion=entropy", "precision": 99.3395, "recall": 99.2424, "f1": 99.2312, "accuracy": 99.2424},
+    {"name": "DT", "params": "max_depth=131, criterion=gini, min_samples_split=4", "precision": 98.5620, "recall": 98.4848, "f1": 98.4742, "accuracy": 98.4848},
+    {"name": "SVM", "params": "kernel=linear, C=0.01", "precision": 97.7694, "recall": 97.4242, "f1": 97.4163, "accuracy": 97.4242},
+    {"name": "LGBM", "params": "num_leaves=5, learning_rate=0.1, n_estimators=43", "precision": 97.7930, "recall": 97.5758, "f1": 97.5527, "accuracy": 97.5758},
+    {"name": "MLP", "params": "hidden=(10,30,50,25), relu, adam, alpha=0.5", "precision": 95.7698, "recall": 95.6061, "f1": 95.5945, "accuracy": 95.6061}
+  ],
+  "xai_methods": [
+    {"name": "ELI5", "scope": "Global + Local", "desc": "نشان می‌دهد کدام ویژگی‌ها تصمیم مدل را هدایت می‌کنند؛ مثلاً پتاسیم، فسفر و رطوبت برای پیشنهاد پاپایا."},
+    {"name": "SHAP", "scope": "Global + Local", "desc": "سهم هر ویژگی را به‌صورت بازی‌گونه (Shapley) در پیش‌بینی محاسبه می‌کند و اثر مثبت/منفی هر ورودی را نشان می‌دهد."},
+    {"name": "LIME", "scope": "Local", "desc": "یک مدل جانشین ساده پیرامون یک نمونه می‌سازد و قواعدی مثل Rainfall > 121.91 را استخراج می‌کند."},
+    {"name": "Counterfactual", "scope": "Local alternatives", "desc": "کمترین تغییرات در ورودی‌ها را می‌یابد که محصول دیگری را ممکن می‌کند؛ گامی مستقیم به‌سوی تنوع کشت."}
+  ],
+  "counterfactuals": {
+    "actual": {"N": 44, "P": 60, "K": 55, "temperature": 34.28046, "humidity": 90.555618, "ph": 6.825371, "rainfall": 98.540474, "label": "Papaya"},
+    "rf": [
+      {"label": "Banana", "N": 117, "humidity": 45.50041},
+      {"label": "Mango", "K": 38, "humidity": 60.18227},
+      {"label": "Rice", "N": 85, "humidity": 85.29596, "rainfall": 295.154486}
+    ],
+    "lgbm": [
+      {"label": "Banana", "N": 93, "P": 86, "ph": 5.916632},
+      {"label": "Mango", "N": 137, "humidity": 45.35615},
+      {"label": "Rice", "humidity": 29.08982, "rainfall": 259.863518}
+    ]
+  },
+  "files": {
+    "article_markdown": "data/AgroXAI_Article.md",
+    "article_pdf": "source/arxiv_2412.16196.pdf",
+    "article_html": "source/arxiv_2412.16196.html",
+    "article_text": "source/arxiv_2412.16196.txt",
+    "dataset_csv": "data/Crop_recommendation.csv",
+    "models_json": "data/models.json",
+    "notebook": "data/AgroXAI_Notebook.ipynb"
+  }
+}
